@@ -1,0 +1,53 @@
+<!-- templates/duplicates.html -->
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Duplicate Records</title>
+    <style>
+        table { border-collapse: collapse; width: 100%; }
+        th, td { border: 1px solid #ddd; padding: 8px; }
+        th { background: #f4f4f4; }
+    </style>
+</head>
+<body>
+    <h1>Duplicate Records (after cleanup)</h1>
+    <table>
+        <thead>
+            <tr>
+                <th>Customer</th>
+                <th>Branch</th>
+                <th>Month</th>
+                <th>Month Index</th>
+                <th>Thrift</th>
+                <th>Service Charge</th>
+                <th>Code</th>
+                <th>Year</th>
+                <th>Cycle</th>
+                <th>Purpose</th>
+                <th>Duplicate Count</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for dup in duplicates %}
+            <tr>
+                <td>{{ dup.customer }}</td>
+                <td>{{ dup.branch }}</td>
+                <td>{{ dup.month }}</td>
+                <td>{{ dup.monthindex }}</td>
+                <td>{{ dup.thrift }}</td>
+                <td>{{ dup.service_charge }}</td>
+                <td>{{ dup.code }}</td>
+                <td>{{ dup.year }}</td>
+                <td>{{ dup.cycle }}</td>
+                <td>{{ dup.purpose }}</td>
+                <td>{{ dup.dup_count }}</td>
+            </tr>
+            {% empty %}
+            <tr>
+                <td colspan="11">No duplicates found 🎉</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</body>
+</html>
